@@ -9,7 +9,7 @@ The primary use case is: "We have N players and want to play a game. What should
 ### Key design decisions
 
 - **Player count filtering is the most important feature.** The tool filters using BGG community poll data (`bggbestplayers` and `bggrecplayers` columns from the CSV), not just the min/max player range. This matters because many games technically support a player count but play poorly at it.
-- **Bayesian average (`baverage`) is used instead of raw average (`average`)** for the Rating column. It's more reliable for games with fewer votes because it regresses toward the global mean.
+- **Raw average (`average`) is used instead of Bayesian average (`baverage`)** for the Rating column. BGG derives Rank from `baverage`, so showing it next to Rank would duplicate information.
 - **Expansions are excluded by default** (`itemtype === 'expansion'`).
 - **Items marked for sale are excluded by default** (`fortrade === '1'`).
 - **Everything runs client-side.** The CSV is parsed in the browser via a generator-based CSV parser. No data is sent to any server.
@@ -25,7 +25,7 @@ The tool expects the standard BGG collection CSV export. Key columns used:
 | `bggrecplayers` | Comma-separated list of recommended player counts (community poll) |
 | `minplayers`, `maxplayers` | Supported player range |
 | `playingtime` | Play time in minutes |
-| `baverage` | BGG Bayesian average rating |
+| `average` | BGG average user rating |
 | `rating` | User's personal rating (1-10, 0 = unrated) |
 | `rank` | BGG overall rank |
 | `avgweight` | BGG complexity weight (1-5) |
@@ -42,7 +42,7 @@ All filters update results live. Min/max range pairs share a single label with "
 - **Players** + **Match type** (Best only / Best or Recommended / Any supported)
 - **Playtime** (min/max)
 - **Weight** (min/max)
-- **BGG rating** (min/max, uses baverage)
+- **BGG rating** (min/max, uses average)
 - **My rating** (min/max)
 - **Plays** (min/max)
 - **Note contains** (text search on comment field)
@@ -52,7 +52,7 @@ All filters update results live. Min/max range pairs share a single label with "
 
 ### Table columns
 
-- Name (links to BGG), Year, Best@ (green if current player count matches), Rec@ (yellow if matches), Time, Rank, Rating (baverage), My rating, Weight, Plays, Comment
+- Name (links to BGG), Year, Best@ (green if current player count matches), Rec@ (yellow if matches), Time, Rank, Rating (average), My rating, Weight, Plays, Comment
 - All columns are sortable
 
 ### Features

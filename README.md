@@ -26,6 +26,7 @@ A collection of frontend-only HTML5 utilities. Everything runs in the browser â€
 | Tool | Description |
 |------|-------------|
 | [Game Picker](boardgames/picker/) | Load your BGG collection CSV and find what to play. Filters by player count (with BGG community recommendations), playtime, weight, and rating. |
+| [Star Realms Score Counter](boardgames/starrealms/) | Two-player authority counter for Star Realms. Big scores side by side, one-tap +/- buttons, running total of recent changes. Works fullscreen on a tablet or phone in landscape. |
 
 ## Development
 

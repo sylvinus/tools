@@ -369,7 +369,7 @@ td.name-col a:hover { text-decoration: underline; }
           <th data-col="bggrecplayers">Rec @<span class="sort-arrow"></span></th>
           <th data-col="playingtime">Time <span class="sort-arrow"></span></th>
           <th data-col="rank">Rank <span class="sort-arrow"></span></th>
-          <th data-col="baverage">Rating <span class="sort-arrow"></span></th>
+          <th data-col="average">Rating <span class="sort-arrow"></span></th>
           <th data-col="rating">My rating <span class="sort-arrow"></span></th>
           <th data-col="avgweight">Weight <span class="sort-arrow"></span></th>
           <th data-col="numplays">Plays <span class="sort-arrow"></span></th>
@@ -386,7 +386,7 @@ const $ = id => document.getElementById(id);
 
 let allGames = [];
 let filtered = [];
-let sortCol = 'baverage';
+let sortCol = 'average';
 let sortAsc = false;
 
 // --- CSV Parsing ---
@@ -515,12 +515,12 @@ function applyFilters() {
     }
 
     if (minBggRating > 0) {
-      const r = parseFloat(g.baverage) || 0;
+      const r = parseFloat(g.average) || 0;
       if (r < minBggRating) return false;
     }
 
     if (maxBggRating > 0) {
-      const r = parseFloat(g.baverage) || 0;
+      const r = parseFloat(g.average) || 0;
       if (r > maxBggRating) return false;
     }
 
@@ -604,7 +604,7 @@ function render() {
     const bestClass = isBest ? ' class="player-best"' : '';
     const recClass = isRec ? ' class="player-rec"' : isBest ? ' class="player-best"' : '';
 
-    const bggRating = parseFloat(g.baverage);
+    const bggRating = parseFloat(g.average);
     const myRating = parseFloat(g.rating);
     const weight = parseFloat(g.avgweight);
 
@@ -648,7 +648,7 @@ function pickRandom() {
   const rec = parseList(g.bggrecplayers);
   const pc = String(parseInt($('player-count').value) || 0);
   const fit = best.includes(pc) ? 'Best' : rec.includes(pc) ? 'Recommended' : '';
-  const bggRating = parseFloat(g.baverage);
+  const bggRating = parseFloat(g.average);
   const myRating = parseFloat(g.rating);
   const weight = parseFloat(g.avgweight);
 
