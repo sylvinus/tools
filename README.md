@@ -20,6 +20,7 @@ A collection of frontend-only HTML5 utilities. Everything runs in the browser â€
 | [Text diff](media/textdiff/) | Side-by-side text diff. Paste text or drop a file (PDF text layer, DOCX, ODT, HTML, JSON, or any text file). Word-level inline highlights, jump between change hunks, ignore-whitespace toggle. |
 | [Interlace PDFs](media/interlace/) | Rebuild a double-sided scan from its two halves: pages come out A1, B1, A2, B2, â€¦ Reverse or flip a side the feeder got the wrong way round, reorder pages, then save. Pages are copied as they are, links and bookmarks kept. |
 | [Sign document](media/signdoc/) | Drop a PDF or image, add hand-drawn or typed cursive signatures, drag them into place, apply to all pages, and download a signed copy. Signatures saved in localStorage for reuse. |
+| [Edit PDFs](media/editpdf/) | Merge PDFs and images, reorder, rotate, mirror, duplicate, insert or delete pages. Add text (font, size, color, background, bold/italic/underline/strike), free drawing, highlights, lines, arrows, rectangles, ellipses, pasted or dropped images and signatures (drawn, typed or cleaned up from a photo, shared with Sign document), copied to every page if needed. Replace existing text by covering it. Undo/redo. Saves a PDF where original pages are copied as they are (links, bookmarks and form fields kept). |
 
 ### Board Games
 

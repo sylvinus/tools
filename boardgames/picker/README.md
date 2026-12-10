@@ -57,13 +57,13 @@ All filters update results live. Min/max range pairs share a single label with "
 
 ### Features
 
-- Drag-and-drop or click-to-browse CSV upload
+- Drag-and-drop or click-to-browse to open the CSV
 - "Pick a random game" button that highlights the result in the table
-- Export instructions with link to BGG in the upload area
+- Export instructions with link to BGG in the file drop area
 
 ## Possible future improvements
 
-- Persist the last-used CSV in localStorage so it doesn't need re-uploading
+- Persist the last-used CSV in localStorage so it doesn't need to be opened again
 - Add a name search/filter
 - Show game thumbnails (would require BGG API calls)
 - Support multiple player count comparisons (e.g., "good at 2 AND 4")

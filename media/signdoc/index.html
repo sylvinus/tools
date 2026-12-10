@@ -778,8 +778,8 @@ aside.sigs-nav {
 
 <div class="toolbar">
   <button class="icon-btn upload-btn" id="btn-upload">
-    <svg viewBox="0 0 16 16"><path d="M8 11V3M5 6l3-3 3 3M3 13h10"/></svg>
-    <span id="upload-label">Upload PDF / image</span>
+    <svg viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4zM9 2v3h3"/></svg>
+    <span id="upload-label">Open PDF / image</span>
     <input type="file" id="file-input" accept="image/*,.pdf,application/pdf">
   </button>
   <button class="icon-btn" id="btn-clear-page" disabled title="Remove all signatures from the current page">
@@ -802,7 +802,7 @@ aside.sigs-nav {
 
   <!-- Initial drop zone -->
   <label class="drop-zone" id="drop-zone">
-    <strong>Drop a PDF or image here, or click to upload</strong>
+    <strong>Drop a PDF or image here, or click to open one</strong>
     <p>Everything stays in your browser. Add signatures from the right sidebar, drag them where you need them, then download a signed copy.</p>
     <input type="file" id="file-input-zone" accept="image/*,.pdf,application/pdf">
   </label>
@@ -1277,10 +1277,11 @@ function renderSigsList() {
     meta.className = 'sig-card-meta';
     const label = document.createElement('span');
     label.className = 'label';
-    label.textContent = sig.label || (sig.kind === 'draw' ? 'Drawn' : 'Typed');
+    const kindName = { draw: 'Drawn', photo: 'From photo' }[sig.kind] || 'Typed';
+    label.textContent = sig.label || kindName;
     const kind = document.createElement('span');
     kind.className = 'kind';
-    kind.textContent = sig.kind === 'draw' ? 'Drawn' : 'Typed';
+    kind.textContent = kindName;
     const del = document.createElement('button');
     del.className = 'sig-card-del';
     del.title = 'Delete this signature from your library';
@@ -1371,7 +1372,7 @@ function clearDropMarkers() {
 //                                         centered on the drop point if provided.
 function placeSignature(sig, mode = 'replace', dropPt = null) {
   if (!state.doc) {
-    showError('Upload a PDF or image before placing signatures.');
+    showError('Open a PDF or image before placing signatures.');
     return;
   }
   const page = state.doc.pages[state.currentPage];
